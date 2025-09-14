@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пример использования модальных окон</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container:first-child {
+            margin-bottom: 1em;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #138496;
+        }
+        
+        .code-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        
+        .section h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="container">
+            <h1>Демонстрация уведомлений</h1>
+
+            <div class="section">
+                <h3>Инициализация и использование уведомлений</h3>
+                <p>Создание уведомлений с произвольным контентом</p>
+
+                <div class="button-group">
+                    <div class="button-row">
+                        <button class="btn-primary" id="showCustomNotify">Кастомные окна уведомлений </button>
+                    </div>
+                </div>
+                <div class="code-example">
+                    // Создание кастомного уведомления<br>
+                    const notifyController = new NotifyController();<br>
+                    const customContent = `<br>
+                    &nbsp;&nbsp;&lt;h3 slot="header"&gt;Кастомное уведомление&lt;/h3&gt;<br>
+                    &nbsp;&nbsp;&lt;p&gt;Это произвольный контент с HTML разметкой разделенный на слоты&lt;/p&gt;<br>
+                    `;<br>
+                    notifyController.notify(customContent);<br>
+                </div>
+            </div>
+
+        </div>
+        <div class="container">
+            <h1>Демонстрация модальных окон</h1>
+            
+            <div class="section">
+                <h3>Основной класс Modal</h3>
+                <p>Создание кастомных модальных окон с произвольным контентом</p>
+                <div class="button-group">
+                    <div class="button-row">
+                        <button class="btn-primary" id="showCustomModal">Кастомное модальное окно</button>
+                        <button class="btn-info" id="showMultipleModals">Несколько модальных окон</button>
+                    </div>
+                </div>
+                <div class="code-example">
+                    // Создание кастомного модального окна<br>
+                    const modalController = new ModalController();<br>
+                    const customContent = `<br>
+                    &nbsp;&nbsp;&lt;h3 slot="header"&gt;Кастомное модальное окно&lt;/h3&gt;<br>
+                    &nbsp;&nbsp;&lt;p&gt;Это произвольный контент с HTML разметкой разделенный на слоты&lt;/p&gt;<br>
+                    `;<br>
+                    const modalElement = modalController.modal(customContent);<br>
+                </div>
+            </div>
+            
+            <!-- ModalAlert -->
+            <div class="section">
+                <h3>Класс ModalAlert</h3>
+                <p>Специализированный класс для alert диалогов</p>
+                <div class="button-group">
+                    <div class="button-row">
+                        <button id="showAlert" class="btn-success">Показать Alert</button>
+                        <button id="showAlertWithTitle" class="btn-info">Alert с заголовком</button>
+                    </div>
+                </div>
+                <div class="code-example">
+                    // Создание alert<br>
+                    const modalController = new ModalController();<br>
+                    const alertModal = modalController.alert('Это простое сообщение alert!');<br>
+                    <br>
+                    // Или кастомный alert<br>
+                    modalController.alert('&lt;h3&gt; slot="header">Важное уведомление&lt;/h3&gt; &lt;p&gt;Это важное уведомление для пользователя!&lt;/p&gt;');<br>
+                </div>
+            </div>
+            
+            <!-- ModalConfirm -->
+            <div class="section">
+                <h3>Класс ModalConfirm</h3>
+                <p>Специализированный класс для confirm диалогов с Promise</p>
+                <div class="button-group">
+                    <div class="button-row">
+                        <button id="showConfirm" class="btn-danger">Показать Confirm</button>
+                        <button id="showConfirmWithAction" class="btn-warning">Confirm с действием</button>
+                    </div>
+                </div>
+                <div class="code-example">
+                    // Создание confirm с Promise<br>
+                    const modalController = new ModalController();<br>
+                    const confirmModal = modalController.confirm('&lt;p&gt;Вы действительно хотите продолжить?&lt;/p&gt;');<br>
+                    confirmModal.promise.then(result => {<br>
+                    &nbsp;&nbsp;if (result) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;console.log('Пользователь подтвердил');<br>
+                    &nbsp;&nbsp;&nbsp;} else {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;console.log('Пользователь отменил');<br>
+                    &nbsp;&nbsp;&nbsp;}<br>
+                    });<br>
+                    <br>
+                    // Или кастомный confirm<br>
+                    modalController.confirm('&lt;h3&gt; slot="header">Подтверждение действия&lt;/h3&gt; &lt;p&gt;Вы действительно хотите продолжить?&lt;/p&gt;');<br>
+                </div>
+            </div>
+            
+            <!-- Настройки -->
+            <div class="section">
+                <h3>Настройки и опции</h3>
+                <p>Примеры использования различных настроек</p>
+                <div class="button-group">
+                    <div class="button-row">
+                        <button class="btn-info" id="showModalWithoutEscape">Без закрытия по Escape</button>
+                        <button class="btn-primary" id="showModalInContainer">В определенном контейнере</button>
+                    </div>
+                </div>
+                <div class="code-example">
+                    // Отключение закрытия по Escape<br>
+                    const controllerModal = new ModalController();<br>
+                    const modal = controllerModal.modal('Текст модального окна', { closeOnEscape: false });<br>
+                    <br>
+                    // Указание контейнера<br>
+                    const controllerModal = new ModalController();<br>
+                    const modal = controllerModal.modal('Текст модального окна', { container: '#my-container' });<br>
+                    <br>
+                    // Передача опций при создании<br>
+                    const controllerModal = new ModalController({<br>
+                    &nbsp;&nbsp;closeOnEscape: false,<br>
+                    &nbsp;&nbsp;container: '#my-container',<br>
+                    });<br>
+                    const modal = controllerModal.modal('Текст модального окна');<br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { ModalController, NotifyController } from '/dist/esm/index.js';
+
+        // Глобальные переменные для демонстрации
+        let currentModal = null;
+        let customModal = null;
+
+
+        const modalController = new ModalController();
+        const notifyController = new NotifyController();
+
+        window.modalController = modalController;
+        window.notifyController = notifyController;
+
+        function showCustomNotify() {
+            const customContent = `
+                <h3 slot="header">Кастомное уведомление</h3>
+
+                <p>Это произвольный контент с HTML разметкой разделенный на слоты</p>
+            `;
+            notifyController.notify(customContent);
+        }
+        
+        // Основной класс Modal
+        function showCustomModal() {
+            const customContent = `
+                <h3 slot="header">Кастомное модальное окно</h3>
+
+                <p>Это произвольный контент с HTML разметкой разделенный на слоты</p>
+            `;
+            customModal = modalController.modal(
+                customContent,
+                {
+                    beforeClose: (e, component) => {
+                        notifyController.notify('Модальное окно закрыто');
+                    },
+                    beforeConfirm: (e, component) => {
+                        notifyController.notify('Модальное окно подтверждено');
+                    },
+                    beforeDestroy: (e, component) => {
+                        notifyController.notify('Модальное окно уничтожено');
+                    },
+                }
+            );
+        }
+        
+        function showMultipleModals() {
+            // Первое модальное окно
+            setTimeout(() => {
+                modalController.modal('<div style="text-align: center;"><h3>Первое окно</h3><p>Это первое модальное окно</p></div>');
+            }, 100);
+            
+            // Второе модальное окно
+            setTimeout(() => {
+                modalController.modal('<div style="text-align: center;"><h3>Второе окно</h3><p>Это второе модальное окно (активное)</p></div>');
+            }, 500);
+            
+            // Третье модальное окно
+            setTimeout(() => {
+                modalController.modal('<div style="text-align: center;"><h3>Третье окно</h3><p>Это третье модальное окно (активное)</p></div>');
+            }, 1000);
+        }
+        
+        // ModalAlert
+        function showAlert() {
+            modalController.alert('Это простое сообщение alert!');
+        }
+        
+        function showAlertWithTitle() {
+            modalController.alert('<h3 slot="header">Важное уведомление</h3> <p>Это важное уведомление для пользователя!</p>');
+        }
+
+        function defaultModalAlert(text, title) {
+            modalController.alert(
+                `<h3 slot="header">${title}</h3>
+                <p>${text}</p>`
+            );
+        }
+        
+        // ModalConfirm
+        function showConfirm() {
+            const confirmModal = modalController.confirm(`
+                <h3 slot="header">Подтверждение действия</h3>
+                <p>Вы действительно хотите продолжить?</p>`
+            );
+            confirmModal.promise.then(result => {
+                const text = result
+                    ? 'Действие подтверждено!'
+                    : 'Действие отменено!';
+                modalController.alert(`<h3 slot="header">Результат</h3> <p>${text}</p>`);
+            });
+        }
+        
+        function showConfirmWithAction() {
+            const confirmModal = modalController.confirm(`
+                <h3 slot="header">Подтверждение действия</h3>
+                <p>Вы уверены, что хотите удалить этот элемент?</p>`
+            );
+            confirmModal.promise.then(result => {
+                if (result) {
+                    // Имитация удаления
+                    defaultModalAlert('Элемент успешно удален!', 'Успех');
+                } else {
+                    defaultModalAlert('Удаление отменено!', 'Отменено');
+                }
+            });
+        }
+        
+        // Настройки
+        function showModalWithoutEscape() {
+            const modal = modalController.modal(`
+                <div style="text-align: center;">
+                    <h3>Модальное окно без Escape</h3>
+                    <p>Это окно нельзя закрыть нажатием Escape</p>
+                    <p>Закройте его кликом по оверлею или кнопке</p>
+                </div>
+            `,
+            {
+                closeOnEscape: false,
+            }
+        );
+        }
+        
+        function showModalInContainer() {
+            // Создаем временный контейнер
+            if (!document.getElementById('temp-container')) {
+                const container = document.createElement('div');
+                container.id = 'temp-container';
+                container.style.cssText = 'border: 2px dashed #ccc; margin: 20px 0; display: flex; justify-content: center; align-items: center; flex-direction: column; padding: 20px;';
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">Контейнер для модального окна</p>';
+                document.body.appendChild(container);
+            }
+            
+            
+            const modal = modalController.modal(
+                `<h3>Модальное окно в контейнере</h3>
+                <p>Это окно создано в определенном контейнере</p>
+                `,
+                {
+                    container: '#temp-container',
+                }
+            );
+        }
+
+        document.getElementById('showCustomNotify').addEventListener('click', showCustomNotify);
+
+        document.getElementById('showCustomModal').addEventListener('click', showCustomModal);
+        document.getElementById('showMultipleModals').addEventListener('click', showMultipleModals);
+
+        document.getElementById('showAlert').addEventListener('click', showAlert);
+        document.getElementById('showAlertWithTitle').addEventListener('click', showAlertWithTitle);
+
+        document.getElementById('showConfirm').addEventListener('click', showConfirm);
+        document.getElementById('showConfirmWithAction').addEventListener('click', showConfirmWithAction);
+
+        document.getElementById('showModalWithoutEscape').addEventListener('click', showModalWithoutEscape);
+        document.getElementById('showModalInContainer').addEventListener('click', showModalInContainer);
+    </script>
+</body>
+</html> 
